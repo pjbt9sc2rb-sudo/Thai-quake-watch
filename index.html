@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#103b68">
+
+<meta name="description" content="เว็บไซต์ติดตามข้อมูลแผ่นดินไหวในประเทศไทย พร้อมแผนที่ ความรู้ และแนวทางเตรียมพร้อมรับมือภัยพิบัติ">
+
+<title>TH Earthquake Alert | รู้ทันภัยแผ่นดินไหว</title>
+
+<!-- Leaflet CSS -->
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<!-- Main CSS -->
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <span>🇹🇭 ระบบติดตามข้อมูลแผ่นดินไหว</span>
+
+    <span>
+        ข้อมูลเพื่อการเฝ้าระวัง
+    </span>
+
+</div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="nav">
+
+        <a class="brand" href="#home">
+
+            <span class="brand-icon">🌏</span>
+
+            <span>
+                TH EARTHQUAKE
+
+                <small>
+                    ALERT & AWARENESS
+                </small>
+
+            </span>
+
+        </a>
+
+        <button class="menu-btn" id="menuBtn">
+
+            ☰
+
+        </button>
+
+        <nav class="navlinks" id="navlinks">
+
+            <a href="#monitor">
+                ติดตามสถานการณ์
+            </a>
+
+            <a href="#knowledge">
+                ความรู้
+            </a>
+
+            <a href="#prepare">
+                วิธีรับมือ
+            </a>
+
+            <a href="#emergency">
+                เบอร์ฉุกเฉิน
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<main id="home">
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div>
+
+            <div class="eyebrow">
+
+                <span class="pulse"></span>
+
+                EARTHQUAKE INFORMATION CENTER
+
+            </div>
+
+            <h1>
+
+                รู้ทันแผ่นดินไหว
+
+                <br>
+
+                เตรียมพร้อมได้ทุกพื้นที่
+
+            </h1>
+
+            <p>
+
+                ติดตามข้อมูลเหตุการณ์แผ่นดินไหวในประเทศไทย
+                และบริเวณใกล้เคียงผ่านแผนที่
+                พร้อมเรียนรู้วิธีป้องกันตนเอง
+                ก่อน ขณะ และหลังเกิดเหตุ
+
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#monitor" class="btn btn-light">
+
+                    🗺️ ดูแผนที่เหตุการณ์
+
+                </a>
+
+                <a href="#prepare" class="btn btn-ghost">
+
+                    🛡️ เรียนรู้วิธีรับมือ
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-art">
+
+            <div class="globe">
+
+                🌐
+
+            </div>
+
+            <div class="hero-note">
+
+                ติดตาม • เตรียมพร้อม • ปลอดภัย
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MONITOR SECTION -->
+
+<section class="container" id="monitor">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="kicker">
+                LIVE MONITORING
+            </div>
+
+            <h2>
+                ติดตามสถานการณ์แผ่นดินไหว
+            </h2>
+
+            <p class="sub">
+
+                แสดงเหตุการณ์จากแหล่งข้อมูล USGS
+                ภายในกรอบประเทศไทยและพื้นที่ใกล้เคียง
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div class="status-strip">
+
+        <div class="status-left">
+
+            <span class="status-dot" id="statusDot"></span>
+
+            <strong id="statusText">
+
+                กำลังเชื่อมต่อแหล่งข้อมูล...
+
+            </strong>
+
+        </div>
+
+        <div class="status-right" id="lastUpdated">
+
+            รอการอัปเดตข้อมูล
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-label">
+
+                เหตุการณ์ในช่วงเวลาที่เลือก
+
+            </div>
+
+            <div class="stat-value" id="totalCount">
+
+                —
+
+            </div>
+
+            <div class="stat-foot">
+
+                จำนวนรายการที่พบ
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+
+                ขนาดสูงสุด
+
+            </div>
+
+            <div class="stat-value" id="maxMag">
+
+                —
+
+            </div>
+
+            <div class="stat-foot">
+
+                Magnitude
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+
+                เหตุการณ์ 24 ชั่วโมง
+
+            </div>
+
+            <div class="stat-value" id="dayCount">
+
+                —
+
+            </div>
+
+            <div class="stat-foot">
+
+                ภายในกรอบพื้นที่ที่เลือก
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+
+                แหล่งข้อมูล
+
+            </div>
+
+            <div class="stat-value source-value" id="sourceName">
+
+                USGS
+
+            </div>
+
+            <div class="stat-foot">
+
+                ข้อมูลต้นทางอาจมีการปรับปรุง
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAP -->
+
+    <div class="panel">
+
+        <div class="filters">
+
+            <select id="period">
+
+                <option value="1">
+                    ย้อนหลัง 24 ชั่วโมง
+                </option>
+
+                <option value="7" selected>
+                    ย้อนหลัง 7 วัน
+                </option>
+
+                <option value="30">
+                    ย้อนหลัง 30 วัน
+                </option>
+
+            </select>
+
+
+            <select id="minMag">
+
+                <option value="0">
+                    ทุกขนาด
+                </option>
+
+                <option value="2">
+                    ขนาด 2.0 ขึ้นไป
+                </option>
+
+                <option value="3">
+                    ขนาด 3.0 ขึ้นไป
+                </option>
+
+                <option value="4">
+                    ขนาด 4.0 ขึ้นไป
+                </option>
+
+                <option value="5">
+                    ขนาด 5.0 ขึ้นไป
+                </option>
+
+            </select>
+
+
+            <input
+            id="placeSearch"
+            type="text"
+            placeholder="ค้นหาชื่อพื้นที่ เช่น Chiang Rai"
+            >
+
+
+            <button class="btn btn-blue" id="refreshBtn">
+
+                ↻ อัปเดตข้อมูล
+
+            </button>
+
+        </div>
+
+
+        <!-- MAP CONTAINER -->
+
+        <div id="map"></div>
+
+
+        <!-- MAP LEGEND -->
+
+        <div class="map-foot">
+
+            <div class="legend">
+
+                <span>
+
+                    <i class="bullet green"></i>
+
+                    ต่ำกว่า 3.0
+
+                </span>
+
+
+                <span>
+
+                    <i class="bullet yellow"></i>
+
+                    3.0–3.9
+
+                </span>
+
+
+                <span>
+
+                    <i class="bullet orange"></i>
+
+                    4.0–4.9
+
+                </span>
+
+
+                <span>
+
+                    <i class="bullet red"></i>
+
+                    5.0 ขึ้นไป
+
+                </span>
+
+            </div>
+
+            <span>
+
+                แตะหมุดเพื่อดูรายละเอียด
+
+            </span>
+
+        </div>
+
+
+        <div class="note">
+
+            ข้อควรทราบ:
+            กรอบแผนที่เป็นพื้นที่โดยประมาณ
+            จึงอาจรวมบางส่วนของประเทศเพื่อนบ้าน
+            จุดหมุดคือพิกัดจุดเกิดเหตุ
+            ไม่ใช่ขอบเขตความเสียหาย
+            สีและขนาดวงกลมใช้แบ่งขนาดเพื่อช่วยอ่านข้อมูลเท่านั้น
+            ไม่ใช่ระดับเตือนภัยทางราชการ
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EVENT LIST -->
+
+<section class="container">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="kicker">
+                RECENT REPORTS
+            </div>
+
+            <h2>
+                เหตุการณ์ล่าสุด
+            </h2>
+
+            <p class="sub">
+
+                เลือกดูตำแหน่งแต่ละเหตุการณ์บนแผนที่ได้
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="two-col">
+
+        <div class="panel">
+
+            <div class="event-list" id="eventList">
+
+                <div class="empty">
+
+                    กำลังโหลดข้อมูลเหตุการณ์...
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>
+                วิธีอ่านข้อมูลแผ่นดินไหว
+            </h3>
+
+            <p>
+
+                ขนาด (Magnitude)
+                เป็นค่าที่บอกขนาดของเหตุการณ์ตามวิธีคำนวณ
+                ของหน่วยงานผู้รายงาน
+                ไม่ใช่คะแนนความเสียหายโดยตรง
+
+                ส่วนความลึกคือระยะจากผิวโลกลงไปยัง
+                จุดกำเนิดแผ่นดินไหว
+
+            </p>
+
+            <hr>
+
+
+            <h3>
+
+                ควรทำอย่างไรเมื่อรู้สึกสั่นไหว?
+
+            </h3>
+
+            <p>
+
+                ตั้งสติ หมอบลง ป้องกันศีรษะและลำคอ
+                หลบใต้โต๊ะที่แข็งแรงและยึดจับไว้
+                อยู่ห่างจากกระจก
+                และติดตามประกาศจากหน่วยงานทางการ
+
+            </p>
+
+
+            <a class="btn btn-soft" href="#prepare">
+
+                อ่านวิธีรับมืออย่างละเอียด →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- KNOWLEDGE -->
+
+<section class="container" id="knowledge">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="kicker">
+                EARTHQUAKE KNOWLEDGE
+            </div>
+
+            <h2>
+                รู้จักแผ่นดินไหว
+            </h2>
+
+            <p class="sub">
+
+                ความรู้พื้นฐานช่วยให้เข้าใจสถานการณ์
+                และเตรียมตัวได้เหมาะสม
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <article class="info-card">
+
+            <div class="info-icon">
+                🌍
+            </div>
+
+            <h3>
+                แผ่นดินไหวคืออะไร?
+            </h3>
+
+            <p>
+
+                การสั่นสะเทือนของพื้นดิน
+                จากการปลดปล่อยพลังงานภายในโลกอย่างรวดเร็ว
+                มักเกี่ยวข้องกับการเลื่อนตัวของรอยเลื่อน
+                หรือการเคลื่อนที่ของแผ่นเปลือกโลก
+
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <div class="info-icon">
+                🧭
+            </div>
+
+            <h3>
+                จุดกำเนิดแผ่นดินไหว
+            </h3>
+
+            <p>
+
+                จุดกำเนิดอยู่ใต้พื้นโลก
+                ส่วนจุดเหนือศูนย์เกิดคือจุดบนผิวโลก
+                ที่อยู่ตรงเหนือจุดกำเนิด
+
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <div class="info-icon">
+                📏
+            </div>
+
+            <h3>
+                ขนาดกับความรุนแรงต่างกัน
+            </h3>
+
+            <p>
+
+                ขนาดแสดงค่าของเหตุการณ์แผ่นดินไหว
+                ส่วนความรุนแรงอธิบายผลกระทบ
+                ที่เกิดขึ้นในแต่ละพื้นที่
+
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <div class="info-icon">
+                🌊
+            </div>
+
+            <h3>
+                แผ่นดินไหวกับสึนามิ
+            </h3>
+
+            <p>
+
+                แผ่นดินไหวใต้ทะเลบางเหตุการณ์
+                อาจทำให้เกิดสึนามิได้
+                ไม่ใช่แผ่นดินไหวทุกครั้งจะทำให้เกิดสึนามิ
+
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <div class="info-icon">
+                ↪️
+            </div>
+
+            <h3>
+                อาฟเตอร์ช็อก
+            </h3>
+
+            <p>
+
+                แรงสั่นสะเทือนที่เกิดตามหลังแผ่นดินไหวหลัก
+                อาจเกิดซ้ำได้
+                จึงไม่ควรกลับเข้าอาคารที่เสียหาย
+
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <div class="info-icon">
+                🇹🇭
+            </div>
+
+            <h3>
+                พื้นที่เฝ้าระวังในไทย
+            </h3>
+
+            <p>
+
+                ประเทศไทยมีแนวรอยเลื่อนมีพลังหลายบริเวณ
+                โดยเฉพาะบางพื้นที่ทางภาคเหนือและภาคตะวันตก
+                แผ่นดินไหวจากประเทศใกล้เคียง
+                ก็อาจส่งแรงสั่นสะเทือนมาถึงไทยได้
+
+            </p>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- PREPARE -->
+
+<section class="container" id="prepare">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="kicker">
+                BE PREPARED
+            </div>
+
+            <h2>
+                วิธีปฏิบัติตนเมื่อเกิดแผ่นดินไหว
+            </h2>
+
+            <p class="sub">
+
+                เตรียมพร้อมล่วงหน้า
+                และปฏิบัติตามคำแนะนำของเจ้าหน้าที่ในพื้นที่
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <article class="step">
+
+            <span class="step-no">
+                01 • ก่อนเกิดเหตุ
+            </span>
+
+            <h3>
+                เตรียมบ้านและแผนครอบครัว
+            </h3>
+
+            <ul>
+
+                <li>
+                    ยึดตู้ ชั้นวาง และของหนักให้มั่นคง
+                </li>
+
+                <li>
+                    รู้จุดหลบภัยใต้โต๊ะที่แข็งแรง
+                </li>
+
+                <li>
+                    เตรียมน้ำ อาหาร ยา ไฟฉาย และแบตเตอรี่สำรอง
+                </li>
+
+                <li>
+                    กำหนดจุดนัดพบและช่องทางติดต่อ
+                </li>
+
+                <li>
+                    รู้วิธีปิดแก๊สและไฟฟ้าเมื่อปลอดภัยที่จะทำ
+                </li>
+
+            </ul>
+
+        </article>
+
+
+        <article class="step">
+
+            <span class="step-no">
+                02 • ขณะเกิดเหตุ
+            </span>
+
+            <h3>
+                หมอบ–หลบ–ยึดจับ
+            </h3>
+
+            <ul>
+
+                <li>
+                    หมอบลง ป้องกันศีรษะและลำคอ
+                </li>
+
+                <li>
+                    หลบใต้โต๊ะที่แข็งแรงและยึดขาโต๊ะไว้
+                </li>
+
+                <li>
+                    อยู่ห่างหน้าต่าง กระจก และของที่อาจหล่น
+                </li>
+
+                <li>
+                    ไม่วิ่งออกจากอาคารขณะกำลังสั่น และไม่ใช้ลิฟต์
+                </li>
+
+                <li>
+                    กลางแจ้งให้อยู่ห่างอาคาร เสาไฟ และสายไฟ
+                </li>
+
+            </ul>
+
+        </article>
+
+
+        <article class="step">
+
+            <span class="step-no">
+                03 • หลังเกิดเหตุ
+            </span>
+
+            <h3>
+                ตรวจสอบและระวังเหตุซ้ำ
+            </h3>
+
+            <ul>
+
+                <li>
+                    ตรวจดูการบาดเจ็บและช่วยเหลือเมื่อปลอดภัย
+                </li>
+
+                <li>
+                    ออกจากอาคารที่เสียหายโดยใช้บันไดเมื่อแรงสั่นหยุด
+                </li>
+
+                <li>
+                    ระวังอาฟเตอร์ช็อก
+                </li>
+
+                <li>
+                    หลีกเลี่ยงสายไฟขาดและบริเวณที่สงสัยว่าแก๊สรั่ว
+                </li>
+
+                <li>
+                    ติดตามประกาศจากหน่วยงานทางการ
+                </li>
+
+            </ul>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- EMERGENCY -->
+
+<section class="container" id="emergency">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="kicker">
+                EMERGENCY CONTACTS
+            </div>
+
+            <h2>
+                หมายเลขโทรศัพท์ฉุกเฉิน
+            </h2>
+
+            <p class="sub">
+
+                โทรเมื่อจำเป็นและแจ้งสถานที่เกิดเหตุให้ชัดเจน
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="emergency">
+
+
+        <a href="tel:1784">
+
+            <div class="emergency-card">
+
+                <strong>
+                    1784
+                </strong>
+
+                <small>
+                    กรมป้องกันและบรรเทาสาธารณภัย
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <a href="tel:1669">
+
+            <div class="emergency-card">
+
+                <strong>
+                    1669
+                </strong>
+
+                <small>
+                    การแพทย์ฉุกเฉิน
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <a href="tel:199">
+
+            <div class="emergency-card">
+
+                <strong>
+                    199
+                </strong>
+
+                <small>
+                    แจ้งเหตุเพลิงไหม้
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <a href="tel:191">
+
+            <div class="emergency-card">
+
+                <strong>
+                    191
+                </strong>
+
+                <small>
+                    แจ้งเหตุด่วนเหตุร้าย
+                </small>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- SOURCES -->
+
+<section class="container">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="kicker">
+                OFFICIAL INFORMATION
+            </div>
+
+            <h2>
+                ติดตามข้อมูลจากหน่วยงาน
+            </h2>
+
+            <p class="sub">
+
+                ตรวจสอบประกาศเตือนภัยและข้อมูลล่าสุด
+                จากแหล่งทางการ
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="sources">
+
+        <a href="https://earthquake.tmd.go.th/" target="_blank">
+
+            กรมอุตุนิยมวิทยา ↗
+
+        </a>
+
+
+        <a href="https://www.disaster.go.th/" target="_blank">
+
+            กรมป้องกันและบรรเทาสาธารณภัย ↗
+
+        </a>
+
+
+        <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank">
+
+            USGS Earthquake Map ↗
+
+        </a>
+
+
+        <a href="https://www.tsunami.gov/" target="_blank">
+
+            Tsunami.gov ↗
+
+        </a>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div>
+
+            <strong>
+                TH EARTHQUAKE ALERT
+            </strong>
+
+            <p>
+                รู้ทันภัย เตรียมพร้อม ปลอดภัยไปด้วยกัน
+            </p>
+
+        </div>
+
+
+        <div class="disclaimer">
+
+            เว็บไซต์นี้เป็นสื่อให้ความรู้และเครื่องมือติดตามข้อมูลเบื้องต้น
+            ใช้ข้อมูลเหตุการณ์จาก USGS ซึ่งอาจมีความล่าช้า
+            การแก้ไข หรือความไม่สมบูรณ์
+            ไม่ใช่ระบบเตือนภัยอย่างเป็นทางการ
+            ไม่สามารถพยากรณ์แผ่นดินไหวหรือยืนยันความปลอดภัยของพื้นที่ได้
+            หากเกิดเหตุให้ปฏิบัติตามประกาศของหน่วยงานภาครัฐ
+            และเจ้าหน้าที่ในพื้นที่
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- LEAFLET JS -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<!-- MAIN JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
